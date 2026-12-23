@@ -5,7 +5,7 @@ and GPU usage, and lists the running processes so they can be stopped.
 
 ## Dependencies
 
-System Monitor uses dot-toolkit and ICU; GoogleTest for the tests.
+System Monitor uses orbital-toolkit and ICU; GoogleTest for the tests.
 
 ```sh
 sudo apt install cmake pkg-config libicu-dev libgtest-dev

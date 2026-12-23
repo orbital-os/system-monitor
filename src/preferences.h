@@ -5,7 +5,7 @@
 
 #include <string>
 
-// The monitor's choices in ~/.config/dot/system-monitor.conf.
+// The monitor's choices in ~/.config/orbital/system-monitor.conf.
 struct Preferences
 {
     // Milliseconds.

@@ -37,7 +37,7 @@ static int parseArguments(int argc, char** argv, bool* quit)
             return 0;
         }
         if (argument == "-v" || argument == "--version") {
-            std::printf("dot-system-monitor %s\n", SYSTEM_MONITOR_VERSION);
+            std::printf("orbital-system-monitor %s\n", SYSTEM_MONITOR_VERSION);
             *quit = true;
             return 0;
         }
@@ -56,8 +56,8 @@ int main(int argc, char** argv)
         return status;
 
     ui::Application app(argc, argv);
-    app.setApplicationId("dot-system-monitor");
-    i18n::setDomain("dot-system-monitor");
+    app.setApplicationId("orbital-system-monitor");
+    i18n::setDomain("orbital-system-monitor");
     for (const auto& [name, svg] : embeddedIcons())
         ui::Icon::registerGlyph(std::string(name), std::string(svg));
 

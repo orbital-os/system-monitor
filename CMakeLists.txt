@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(dot-system-monitor VERSION 1.0 LANGUAGES CXX)
+project(orbital-system-monitor VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -63,8 +63,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE monitor-ui)
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-dot_add_translations(dot-system-monitor SOURCES src DESKTOP_FILES dot-system-monitor.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-system-monitor.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+dot_add_translations(orbital-system-monitor SOURCES src DESKTOP_FILES orbital-system-monitor.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-system-monitor.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)

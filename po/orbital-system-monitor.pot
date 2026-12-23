@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-system-monitor\n"
+"Project-Id-Version: orbital-system-monitor\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-23 23:43+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -190,7 +190,7 @@ msgstr ""
 msgid "GPU {number}"
 msgstr ""
 
-#: src/views/mainwindow.cpp dot-system-monitor.desktop
+#: src/views/mainwindow.cpp orbital-system-monitor.desktop
 msgid "System Monitor"
 msgstr ""
 
@@ -619,10 +619,10 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: dot-system-monitor.desktop
+#: orbital-system-monitor.desktop
 msgid "View resource usage and manage running processes"
 msgstr ""
 
-#: dot-system-monitor.desktop
+#: orbital-system-monitor.desktop
 msgid "CPU;Memory;Network;Disk;Processes;"
 msgstr ""
