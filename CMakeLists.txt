@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 include(CTest)
 
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(ICU REQUIRED IMPORTED_TARGET icu-uc icu-i18n)
 
@@ -28,7 +28,7 @@ add_library(monitor-backend STATIC
     src/textutil.cpp
 )
 target_include_directories(monitor-backend PUBLIC src)
-target_link_libraries(monitor-backend PUBLIC Dot::ToolkitBase PRIVATE PkgConfig::ICU ${CMAKE_DL_LIBS})
+target_link_libraries(monitor-backend PUBLIC Orbital::ToolkitBase PRIVATE PkgConfig::ICU ${CMAKE_DL_LIBS})
 
 # The glyphs, built in.
 file(GLOB SYSTEM_MONITOR_ICONS CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/icons/*.svg)
@@ -55,7 +55,7 @@ add_library(monitor-ui STATIC
     ${SYSTEM_MONITOR_EMBEDDED}
 )
 target_include_directories(monitor-ui PUBLIC src src/views)
-target_link_libraries(monitor-ui PUBLIC monitor-backend Dot::Toolkit)
+target_link_libraries(monitor-ui PUBLIC monitor-backend Orbital::Toolkit)
 
 add_executable(${PROJECT_NAME} src/main.cpp)
 target_compile_definitions(${PROJECT_NAME} PRIVATE SYSTEM_MONITOR_VERSION="${PROJECT_VERSION}")

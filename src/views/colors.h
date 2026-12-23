@@ -12,10 +12,10 @@
 enum class MonitorColor : uint16_t {
     // A plate that is there but takes no part: a disabled button, the
     // search scope's track.
-    MutedPlate = uint16_t(dot::ui::ColorId::ApplicationFirst),
+    MutedPlate = uint16_t(orbital::ui::ColorId::ApplicationFirst),
 };
 
-void addMonitorColors(dot::ui::ColorMixer& mixer, const dot::ui::Theme& theme);
+void addMonitorColors(orbital::ui::ColorMixer& mixer, const orbital::ui::Theme& theme);
 
 // Added before main by every program that names one of the colours.
-[[maybe_unused]] inline const bool monitorColorsAdded = (dot::ui::ColorProvider::addMixer(addMonitorColors), true);
+[[maybe_unused]] inline const bool monitorColorsAdded = (orbital::ui::ColorProvider::addMixer(addMonitorColors), true);

@@ -42,8 +42,8 @@ public:
     static std::string programName(const ProcessRecord& process);
 
     // After the rows or their data changed.
-    dot::base::Signal<> changed;
-    dot::base::Signal<> sortingChanged;
+    orbital::base::Signal<> changed;
+    orbital::base::Signal<> sortingChanged;
 
 private:
     bool accepts(const ProcessRecord& process) const;

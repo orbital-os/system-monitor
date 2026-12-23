@@ -15,7 +15,7 @@ struct TextMetrics
     double capHeight = 0;
 };
 
-TextMetrics textMetrics(const dot::ui::Label* label);
+TextMetrics textMetrics(const orbital::ui::Label* label);
 
 // A logical length on the device pixel grid of the view's window.
-double snapToDevice(const dot::ui::View* view, double value);
+double snapToDevice(const orbital::ui::View* view, double value);

@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 void HistoryGraph::setValues(std::vector<double> values)
 {

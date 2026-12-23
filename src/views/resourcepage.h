@@ -15,17 +15,17 @@ class Monitor;
 class SectionLabel;
 struct Gpu;
 
-namespace dot::ui {
+namespace orbital::ui {
 class Column;
 class ColumnLayout;
 class GridLayout;
 class Label;
 class ProgressBar;
-} // namespace dot::ui
+} // namespace orbital::ui
 
 // A resource's chart and details: CPU (1), memory (2), network (3), disks (4)
 // or one GPU (5 and on, in the order of Metrics::gpus).
-class ResourcePage : public dot::ui::ScrollView
+class ResourcePage : public orbital::ui::ScrollView
 {
 public:
     ResourcePage(Monitor& monitor, int page);
@@ -39,10 +39,10 @@ protected:
 private:
     struct Section
     {
-        dot::ui::ColumnLayout* column = nullptr;
+        orbital::ui::ColumnLayout* column = nullptr;
         SectionLabel* title = nullptr;
         ListCard* card = nullptr;
-        dot::ui::ProgressBar* usage = nullptr;
+        orbital::ui::ProgressBar* usage = nullptr;
         std::vector<InfoRow*> rows;
     };
     struct Tile;
@@ -52,20 +52,20 @@ private:
     const Gpu* gpu() const;
     void update();
     void updateChart();
-    Section addSection(dot::ui::View* parent, size_t rows);
-    dot::ui::Label* addHeading(const char* text);
+    Section addSection(orbital::ui::View* parent, size_t rows);
+    orbital::ui::Label* addHeading(const char* text);
 
     Monitor& m_monitor;
     int m_page;
-    dot::ui::Column* m_content;
+    orbital::ui::Column* m_content;
     // As the Qt version's ColumnLayout, inside the scrolled margins.
-    dot::ui::ColumnLayout* m_layout;
+    orbital::ui::ColumnLayout* m_layout;
     ChartCard* m_chart = nullptr;
-    dot::ui::GridLayout* m_cores = nullptr;
+    orbital::ui::GridLayout* m_cores = nullptr;
     std::vector<Tile*> m_tiles;
     ListCard* m_card = nullptr;
     std::vector<Section> m_sections;
     std::vector<Section> m_volumes;
     size_t m_built[3] = {0, 0, 0};
-    dot::base::Subscription m_updated;
+    orbital::base::Subscription m_updated;
 };

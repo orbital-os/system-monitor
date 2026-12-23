@@ -22,9 +22,9 @@
 #include <algorithm>
 #include <array>
 
-using namespace dot::ui;
-using dot::i18n::tr;
-using dot::i18n::trNoop;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+using orbital::i18n::trNoop;
 
 static constexpr double kMargin = 12;
 static constexpr double kTop = 22;

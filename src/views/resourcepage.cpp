@@ -19,11 +19,11 @@
 #include <cmath>
 #include <iterator>
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
-using dot::i18n::trNoop;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
+using orbital::i18n::trNoop;
 
 static constexpr double kTileWidth = 150;
 static constexpr double kTileSpacing = 12;

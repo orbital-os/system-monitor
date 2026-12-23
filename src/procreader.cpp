@@ -14,7 +14,7 @@
 #include <sys/utsname.h>
 #include <unistd.h>
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
 // python, perl, ruby and lua with any version suffix, and a few more.
 static bool isScriptInterpreter(std::string_view name)

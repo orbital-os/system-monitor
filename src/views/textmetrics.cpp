@@ -7,7 +7,7 @@
 
 #include <cmath>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 TextMetrics textMetrics(const Label* label)
 {

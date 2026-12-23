@@ -16,10 +16,10 @@ class Monitor;
 class ProcessDetails
 {
 public:
-    ProcessDetails(dot::ui::Window* parent, Monitor& monitor, const Selection& target);
+    ProcessDetails(orbital::ui::Window* parent, Monitor& monitor, const Selection& target);
 
     void show();
-    dot::ui::Window* window() const { return m_dialog.window(); }
+    orbital::ui::Window* window() const { return m_dialog.window(); }
     const Selection& target() const { return m_target; }
 
     std::function<void()> onClosed;
@@ -31,7 +31,7 @@ private:
 
     Monitor& m_monitor;
     Selection m_target;
-    dot::ui::DialogWindow m_dialog;
+    orbital::ui::DialogWindow m_dialog;
     Content* m_content;
-    dot::base::Subscription m_updated;
+    orbital::base::Subscription m_updated;
 };

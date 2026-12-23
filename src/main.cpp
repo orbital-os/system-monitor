@@ -17,7 +17,7 @@
 #include <cstring>
 #include <string>
 
-using namespace dot;
+using namespace orbital;
 
 static const char* const kService = "org.dot.SystemMonitor";
 static const char* const kPath = "/SystemMonitor";

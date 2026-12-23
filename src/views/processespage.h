@@ -17,12 +17,12 @@ class Plate;
 class ProcessList;
 struct ProcessRecord;
 
-namespace dot::ui {
+namespace orbital::ui {
 class Icon;
 class Label;
 class SearchField;
 class SegmentedControl;
-} // namespace dot::ui
+} // namespace orbital::ui
 
 // The process the window acts on: its PID and start time, as the list it was
 // picked from names it.
@@ -35,7 +35,7 @@ struct Selection
 
 // The process list's rows; Up and Down move the selection, Return opens it
 // and Delete asks to quit it.
-class ProcessListView : public dot::ui::ListView
+class ProcessListView : public orbital::ui::ListView
 {
 public:
     bool acceptsFocus() const override { return true; }
@@ -45,10 +45,10 @@ public:
     std::function<void()> onQuit;
 
 protected:
-    bool keyPress(const dot::ui::KeyEvent& event) override;
+    bool keyPress(const orbital::ui::KeyEvent& event) override;
 };
 
-class ProcessesPage : public dot::ui::View
+class ProcessesPage : public orbital::ui::View
 {
 public:
     ProcessesPage(Monitor& monitor, Selection& selection);
@@ -66,7 +66,7 @@ public:
     std::function<void()> onSelectionChanged;
     std::function<void()> onOpenDetails;
     std::function<void(bool force)> onConfirmEnd;
-    std::function<void(dot::ui::PointF position)> onContextMenu;
+    std::function<void(orbital::ui::PointF position)> onContextMenu;
 
 protected:
     void layout() override;
@@ -84,15 +84,15 @@ private:
 
     Monitor& m_monitor;
     Selection& m_selection;
-    dot::ui::SegmentedControl* m_scope;
-    dot::ui::SearchField* m_search;
+    orbital::ui::SegmentedControl* m_scope;
+    orbital::ui::SearchField* m_search;
     QuitButton* m_quit;
     Plate* m_table;
     std::vector<ColumnHeader*> m_headers;
     View* m_hairline;
     ProcessListView* m_list;
     View* m_empty;
-    dot::ui::Label* m_emptyTitle;
-    dot::ui::Label* m_emptyText;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    orbital::ui::Label* m_emptyTitle;
+    orbital::ui::Label* m_emptyText;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };

@@ -16,8 +16,8 @@
 
 #include <algorithm>
 
-using namespace dot::ui;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::tr;
 
 static constexpr double kPadding = 12;
 static constexpr double kIcon = 16;

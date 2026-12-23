@@ -11,14 +11,14 @@
 
 class HistoryGraph;
 
-namespace dot::ui {
+namespace orbital::ui {
 class Icon;
 class Label;
-} // namespace dot::ui
+} // namespace orbital::ui
 
 // A selectable plate in the sidebar: draws its selection and focus, and
 // clicks select it.
-class SidebarButton : public dot::ui::View
+class SidebarButton : public orbital::ui::View
 {
 public:
     void setSelected(bool selected);
@@ -32,12 +32,12 @@ public:
 
 protected:
     // The selection tint and its border.
-    virtual dot::ui::Color accentColor() const = 0;
-    void paint(dot::ui::Painter& painter) override;
-    void pointerPress(const dot::ui::PointerEvent& event) override;
-    void pointerRelease(const dot::ui::PointerEvent& event) override;
-    bool keyPress(const dot::ui::KeyEvent& event) override;
-    bool keyRelease(const dot::ui::KeyEvent& event) override;
+    virtual orbital::ui::Color accentColor() const = 0;
+    void paint(orbital::ui::Painter& painter) override;
+    void pointerPress(const orbital::ui::PointerEvent& event) override;
+    void pointerRelease(const orbital::ui::PointerEvent& event) override;
+    bool keyPress(const orbital::ui::KeyEvent& event) override;
+    bool keyRelease(const orbital::ui::KeyEvent& event) override;
 
 private:
     bool m_selected = false;
@@ -53,25 +53,25 @@ public:
 
     void setCount(std::string count);
 
-    dot::ui::SizeF sizeHint() const override { return {0, 36}; }
+    orbital::ui::SizeF sizeHint() const override { return {0, 36}; }
     // Not a Tab stop, unlike the cards.
     bool acceptsFocus() const override { return false; }
 
 protected:
-    dot::ui::Color accentColor() const override;
+    orbital::ui::Color accentColor() const override;
     void layout() override;
 
 private:
-    dot::ui::Icon* m_icon;
-    dot::ui::Label* m_title;
-    dot::ui::Label* m_count;
+    orbital::ui::Icon* m_icon;
+    orbital::ui::Label* m_title;
+    orbital::ui::Label* m_count;
 };
 
 // A resource's card in the sidebar: its value now and a minute of history.
 class SummaryCard : public SidebarButton
 {
 public:
-    SummaryCard(std::string title, std::string icon, dot::ui::Color color);
+    SummaryCard(std::string title, std::string icon, orbital::ui::Color color);
 
     void setValue(std::string value);
     void setSubtitle(std::string subtitle);
@@ -79,17 +79,17 @@ public:
     void setMaximum(double maximum);
     void setScaleFloor(double floor);
 
-    dot::ui::SizeF sizeHint() const override { return {0, 96}; }
+    orbital::ui::SizeF sizeHint() const override { return {0, 96}; }
 
 protected:
-    dot::ui::Color accentColor() const override { return m_color; }
+    orbital::ui::Color accentColor() const override { return m_color; }
     void layout() override;
 
 private:
-    dot::ui::Color m_color;
-    dot::ui::Icon* m_icon;
-    dot::ui::Label* m_title;
-    dot::ui::Label* m_value;
-    dot::ui::Label* m_subtitle;
+    orbital::ui::Color m_color;
+    orbital::ui::Icon* m_icon;
+    orbital::ui::Label* m_title;
+    orbital::ui::Label* m_value;
+    orbital::ui::Label* m_subtitle;
     HistoryGraph* m_graph;
 };

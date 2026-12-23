@@ -17,7 +17,7 @@ class Monitor;
 class ProcessDetails;
 class ResourcePage;
 
-namespace dot::ui {
+namespace orbital::ui {
 class AboutDialog;
 class ConfirmDialog;
 }
@@ -30,7 +30,7 @@ public:
     explicit MainWindow(Monitor& monitor);
     ~MainWindow();
 
-    dot::ui::Window& window() { return m_window; }
+    orbital::ui::Window& window() { return m_window; }
     int currentPage() const { return m_page; }
     void setCurrentPage(int page);
     // Shows, raises and activates the window.
@@ -42,8 +42,8 @@ public:
     ProcessesPage* processesPage() const { return m_processes; }
     ResourcePage* resourcePage() const { return m_resource; }
     ProcessDetails* details() const { return m_details.get(); }
-    dot::ui::Menu& contextMenu() { return m_contextMenu; }
-    dot::ui::ConfirmDialog* confirmDialog() const { return m_confirm.get(); }
+    orbital::ui::Menu& contextMenu() { return m_contextMenu; }
+    orbital::ui::ConfirmDialog* confirmDialog() const { return m_confirm.get(); }
 
 private:
     class Root;
@@ -53,7 +53,7 @@ private:
     // The menus the menu bar shows while the window is active.
     void buildMainMenu();
     // The View menu's pages and intervals, as they are now.
-    void fillViewMenu(dot::ui::Menu* view);
+    void fillViewMenu(orbital::ui::Menu* view);
     // The processes, the four resources, then one page per GPU (at least one).
     int pageCount() const;
     std::string pageTitle(int page) const;
@@ -65,20 +65,20 @@ private:
     void updateContextMenu();
 
     Monitor& m_monitor;
-    dot::ui::Window m_window;
+    orbital::ui::Window m_window;
     // Errors from ending processes, as DotUI's passive notification.
-    dot::ui::Toast m_toast;
+    orbital::ui::Toast m_toast;
     Root* m_root;
     Selection m_selection;
     int m_page = 0;
     ProcessesPage* m_processes;
     ResourcePage* m_resource = nullptr;
-    std::unique_ptr<dot::ui::Menu> m_mainMenu;
-    dot::ui::Menu m_contextMenu;
-    std::unique_ptr<dot::ui::AboutDialog> m_about;
-    std::unique_ptr<dot::ui::ConfirmDialog> m_confirm;
+    std::unique_ptr<orbital::ui::Menu> m_mainMenu;
+    orbital::ui::Menu m_contextMenu;
+    std::unique_ptr<orbital::ui::AboutDialog> m_about;
+    std::unique_ptr<orbital::ui::ConfirmDialog> m_confirm;
     std::unique_ptr<ProcessDetails> m_details;
-    dot::base::Subscription m_updated;
-    dot::base::Subscription m_intervalChanged;
-    dot::base::Subscription m_languageChanged;
+    orbital::base::Subscription m_updated;
+    orbital::base::Subscription m_intervalChanged;
+    orbital::base::Subscription m_languageChanged;
 };

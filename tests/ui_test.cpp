@@ -40,8 +40,8 @@
 #include <sys/wait.h>
 #include <signal.h>
 
-using namespace dot;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::ui;
 using namespace std::chrono_literals;
 
 namespace {

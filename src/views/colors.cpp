@@ -5,7 +5,7 @@
 
 #include "ui/theme.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 void addMonitorColors(ColorMixer& mixer, const Theme& theme)
 {

@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-using dot::base::Settings;
+using orbital::base::Settings;
 
 Preferences Preferences::load(const std::string& path)
 {
@@ -33,5 +33,5 @@ void Preferences::save(const std::string& path) const
 
 std::string Preferences::defaultPath()
 {
-    return dot::base::paths::dotConfig("system-monitor");
+    return orbital::base::paths::dotConfig("system-monitor");
 }
