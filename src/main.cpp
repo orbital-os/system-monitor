@@ -19,7 +19,7 @@
 
 using namespace orbital;
 
-static const char* const kService = "org.dot.SystemMonitor";
+static const char* const kService = "org.orbital.SystemMonitor";
 static const char* const kPath = "/SystemMonitor";
 
 // As the Qt version's command line: --help and --version, nothing else.
