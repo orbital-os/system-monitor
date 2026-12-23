@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: orbital-system-monitor\n"
-"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
+"Report-Msgid-Bugs-To: https://github.com/orbital-os\n"
 "POT-Creation-Date: 2026-11-23 23:43+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
